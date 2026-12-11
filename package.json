@@ -1,0 +1,19 @@
+{
+  "name": "cenario-2-nexus-todo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API REST e frontend de lista de tarefas",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

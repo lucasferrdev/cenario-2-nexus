@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minha Lista de Tarefas</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Organize seu dia</p>
+        <h1>Minha Lista</h1>
+      </div>
+      <button id="logout-button" class="button button-secondary hidden" type="button">Sair</button>
+    </header>
+
+    <section id="auth-view" class="panel auth-panel">
+      <div class="auth-tabs" role="tablist">
+        <button id="login-tab" class="tab active" type="button" role="tab">Entrar</button>
+        <button id="register-tab" class="tab" type="button" role="tab">Criar conta</button>
+      </div>
+
+      <form id="login-form" class="form">
+        <h2>Bem-vindo de volta</h2>
+        <label>E-mail<input id="login-email" type="email" autocomplete="email" required></label>
+        <label>Senha<input id="login-password" type="password" autocomplete="current-password" required></label>
+        <button class="button button-primary" type="submit">Entrar</button>
+      </form>
+
+      <form id="register-form" class="form hidden">
+        <h2>Crie sua conta</h2>
+        <label>Nome<input id="register-name" type="text" autocomplete="name" required></label>
+        <label>E-mail<input id="register-email" type="email" autocomplete="email" required></label>
+        <label>Senha<input id="register-password" type="password" minlength="6" autocomplete="new-password" required></label>
+        <button class="button button-primary" type="submit">Criar conta</button>
+      </form>
+      <p id="auth-error" class="message error hidden" role="alert"></p>
+    </section>
+
+    <section id="tasks-view" class="hidden">
+      <form id="task-form" class="panel task-form">
+        <h2>Nova tarefa</h2>
+        <label>Título<input id="task-title" maxlength="100" required></label>
+        <label>Descrição<textarea id="task-description" rows="3"></textarea></label>
+        <button class="button button-primary" type="submit">Adicionar tarefa</button>
+      </form>
+
+      <div class="panel tasks-panel">
+        <div class="tasks-heading">
+          <h2>Suas tarefas</h2>
+          <div class="filters" aria-label="Filtrar tarefas">
+            <button class="filter active" data-filter="all" type="button">Todas</button>
+            <button class="filter" data-filter="pending" type="button">Pendentes</button>
+            <button class="filter" data-filter="completed" type="button">Concluídas</button>
+          </div>
+        </div>
+        <p id="task-error" class="message error hidden" role="alert"></p>
+        <p id="empty-state" class="empty-state hidden">Nenhuma tarefa por aqui.</p>
+        <ul id="task-list" class="task-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <template id="task-template">
+    <li class="task-item">
+      <div class="task-check">
+        <input class="task-completed" type="checkbox" aria-label="Marcar tarefa como concluída">
+      </div>
+      <div class="task-content">
+        <h3 class="task-title"></h3>
+        <p class="task-description"></p>
+        <div class="task-actions">
+          <button class="button-link edit-button" type="button">Editar</button>
+          <button class="button-link delete-button" type="button">Excluir</button>
+        </div>
+      </div>
+    </li>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>
